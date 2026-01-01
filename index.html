@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rappel Médical</title>
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+
+
+    <!-- popup error -->
+    <div class="error-pop p-3 text-center bg-danger border">
+        <p  class="m-0 text-light"></p>
+        <span></span>
+    </div>
+    
+    <nav class="py-3 mb-4">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <h2>Rappel Médical</h2>
+
+            <div class="nav-btns d-flex align-items-center gap-4">
+
+                <button class="btn add-patient-btn">+ Ajouter Patient</button>
+
+                <div class="notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="num">3</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="body">
+
+        <div class="container">
+
+            <div class="search">
+
+                <div class="input-group mb-3">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="floatingInputGroup1" placeholder="Username">
+                        <label for="floatingInputGroup1">Non du patinet</label>
+                    </div>
+
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                </div>
+
+            </div>
+
+            <div class="sort-by d-flex align-items-center">
+
+                <p class="m-0 me-2">Trier par:</p>
+                <div class="col-md-3 me-3">
+                    <select class="form-select" id="validationCustom04" required>
+                    <option selected disabled value="">Choose...</option>
+                    <option>La date</option>
+                    <option>Le Nom</option>
+                    </select>
+                    <div class="invalid-feedback">
+                    Please select a valid state.
+                    </div>
+                </div>
+                <p class="m-0 me-2">Servise:</p> 
+                <div class="col-md-3">
+                    <select class="form-select" id="validationCustom04" required>
+                    <option selected disabled value="">Choose...</option>
+                    <option>Urgences</option>
+                    <option>Urologie</option>
+                    <option>Cardiologie</option>
+                    </select>
+                    <div class="invalid-feedback">
+                    Please select a valid state.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="patients mt-3">
+                <!-- card -->
+            </div>
+
+            <nav aria-label="Page navigation example" class="pagination-element bg-light" id="pagination">
+                <ul class="pagination justify-content-center align-items-center gap-3">
+                    <li class="page-item">
+                    <button class="page-link" href="" aria-label="Previous" id="previousPage">
+                        <span aria-hidden="true">&laquo;</span>
+                    </button>
+                    </li>
+                    <div class="bollets-controle pagination justify-content-center align-items-center gap-3">
+                        <p class="current-page m-0 page-item page-link">1</p>
+                        <p class="all-pages m-0">of <span class="ms-2 pagesNumber"></span></p>
+
+                    </div>
+                    <li class="page-item">
+                    <button class="page-link" id="nextPage" href="" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </button>
+                    </li>
+                </ul>
+            </nav>
+
+            
+
+        </div>
+
+    </div>
+
+    <!-- popup add patient -->
+    <div class="pup-add-patient d-flex align-items-center justify-content-center py-4 ">
+
+        <div class="box bg-light p-4 shadow">
+
+            <div class="title d-flex justify-content-between align-items-center">
+
+                <h2>Ajouter un Patient</h2>
+                <span class="close"><i class="fa-solid fa-xmark"></i></span>
+
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Nom:</label>
+                  <input type="text" class="form-control" id="patient-name">
+                </div>
+                <div class="col-md-6">
+                  <label for="lastname" class="form-label">Prénom:</label>
+                  <input type="text" class="form-control" id="patient-lastname">
+                </div>
+                
+                
+                <div class="col-md-4">
+                  <label for="age" class="form-label">Age:</label>
+                  <input type="number" class="form-control" id="patient-age">
+                </div>
+                <div class="col-md-4">
+                  <label for="inputState" class="form-label">Sexe:</label>
+                  <select id="patient-sex" class="form-select">
+                    <option selected>Choose...</option>
+                    <option>Male</option>
+                    <option>female</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label for="inputService" class="form-label">Servise:</label>
+                  <input type="text" class="form-control" id="patient-servise">
+                </div>
+                <div class="col-12">
+                    <label for="inputAddress" class="form-label">Address:</label>
+                    <input type="text" class="form-control" id="patient-adresse" placeholder="Ex: bouizakarne">
+                  </div>
+                <div class="col-12">
+                  <button class="btn btn-primary send-data-btn">+ Ajouter</button>
+                </div>
+              </div>
+
+        </div>
+
+    </div>
+
+    <!-- patient care record -->
+    <div class="care-record">
+
+        <div class="header d-flex align-items-center justify-content-between">
+
+            <div class="title">
+                <h2 class="patient-full-name">Hamid Ben</h2>
+                <p class="">Age: <span class="patient-age">22 ans</span></p>
+            </div>
+
+            <span class="delet-patient"><i class="fa-solid fa-trash"></i></span>
+
+        </div>
+
+        <div class="add-diagnostic ">
+
+            <div class="input-group mb-3">
+                <div class="form-floating">
+                    <input type="text" class="form-control" id="floatingInputGroup1" placeholder="Username">
+                    <label for="floatingInputGroup1">Ajouter le Diagnostic:</label>
+                </div>
+
+                <span class="input-group-text"><i class="fa-solid fa-plus"></i></span>
+            </div>
+
+        </div>
+
+        <div class="table-care">
+
+            
+
+        </div>
+
+    </div>
+
+    <!-- scripts -->
+     <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</body>
+</html>

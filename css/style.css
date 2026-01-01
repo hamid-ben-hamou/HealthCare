@@ -1,0 +1,185 @@
+*{
+    box-sizing: border-box;
+}
+
+:root{
+    --color-text: #4f4f4f;
+    --color-bg-pop: #4f4f4fa7;
+    --color-primary: #2f80ed;
+    --color-primary-hover: #2177e7;
+    --color-green: #6fcf97;
+    --color-cards: #bde0fe;
+    --color-light: #fff;
+    --color-gris: #f2f2f2;
+    --main-transition: all 0.3s;
+}
+
+
+/* pop errror */
+.error-pop{
+    position: absolute;
+    border-radius: 10px;
+    left: 50%;
+    top: 0px;
+    transform: translateX(-50%);
+    z-index: 11111;
+    overflow: hidden;
+    opacity: 0;
+    transition: var(--main-transition);
+}
+.error-pop.showed {
+    animation: hidePop 0.2s ease-in ;
+    animation-delay: 2s;
+    top: 20px;
+    opacity: 1;
+    transition: var(--main-transition);
+}
+.error-pop.hide {
+    top: 0;
+    opacity: 0;
+    transition: var(--main-transition);
+}
+.error-pop span {
+    position: absolute;
+    bottom: 0;
+    width: 0%;
+    height: 3px;
+    background-color: rgb(153, 0, 0);
+    left: 0;
+}
+.error-pop.showed span {
+    animation: progPop 2s ease-in ;
+}
+
+nav{
+    background-color: var(--color-cards);
+}
+nav .nav-btns button{
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+nav .nav-btns button:hover{
+    background-color: var(--color-primary-hover);
+    color: var(--color-light);
+}
+nav .nav-btns .notifications{
+    position: relative;
+    cursor: pointer;
+}
+nav .nav-btns .notifications .num{
+    display: block;
+    background-color: red;
+    width: 11px;
+    height: 11px;
+    font-size: 10px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 11px;
+    position: absolute;
+    top: 0;
+}
+
+/* body */
+
+.body .search .input-group-text{
+    cursor: pointer;
+}
+
+@media (min-width: 930px) {
+    .body .patients{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        gap: 16px;
+    }    
+}
+.body .patients .card{
+    background-color: var(--color-cards);
+    color: var(--color-text);
+    transition: var(--main-transition);
+    cursor: pointer;
+}
+.body .patients .card:hover{
+    transform: scale(1.03);
+}
+.body .patients .card .delet-card{
+    position: absolute;
+    right: 20px;
+    transition: var(--main-transition);
+    color: var(--color-text);
+}
+.body .patients .card .delet-card:hover{
+    transform: scale(1.03);
+    color: #000;
+}
+.body .patients .card .serves-type p {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+.body .patients .card .info-card .info p {
+    font-size: 13px;
+}
+.body .patients .card .info-card .regestred-date span{
+    font-size: 13px;
+}
+.body .patients .card .last-vital-signs{
+    text-align: center;
+}
+.body .patients .card .last-vital-signs p{
+    display: inline !important;
+    background-color: var(--color-gris);
+    font-size: 13px;
+    border-radius: 3px;
+    padding: 4px;
+}
+.body .patients .card .last-vital-signs p.danger{
+    color: red;
+}
+
+
+.body .sort-by{
+    flex-wrap: wrap;
+}
+
+/* pop */
+.pup-add-patient{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--color-bg-pop);
+    opacity: 0;
+    z-index: -1111;
+    transition: var(--main-transition);
+}
+.pup-add-patient.opened{
+    opacity: 1;
+    z-index: 1111;
+}
+.pup-add-patient .box{
+    max-width: 440px;
+    border-radius: 10px;
+}
+.pup-add-patient .box .title span {
+    cursor: pointer;
+}
+
+
+/* pagination */
+.pagination-element .bollets-controle .current-page {
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    color: var(--color-light);
+    cursor: pointer;
+}
+
+@keyframes progPop {
+    to{
+        width: 100%;
+    }
+}
+@keyframes hidePop {
+    to{
+        opacity: 0;
+    }
+}
